@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vermeer : La vue de Delft, restaurée par ordinateur</title>
+<meta name="description" content="À la redécouverte d'un tableau de Vermeer : restitution numérique des glacis jaunes disparus de la Vue de Delft.">
+<meta name="keywords" content="tableau vermeer vue delft végétation vert jaune glacis peinture patchwork impressionisme impressionniste wakaziva">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Vermeer : La vue de Delft, restaurée par ordinateur">
+<meta property="og:description" content="Restitution numérique des glacis jaunes disparus de la Vue de Delft de Vermeer.">
+<meta property="og:image" content="images/delft-restored-1200.jpg">
+<style>
+  :root { --accent: #c00; --ink: #111; --muted: #555; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.55;
+  }
+  main { max-width: 1140px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  header.page { text-align: center; border-bottom: 3px double #ccc; margin-bottom: 1.5rem; padding-bottom: 1rem; }
+  header.page p.kicker { margin: 0; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-size: .85rem; }
+  h1 { font-size: 1.6rem; margin: .3rem 0; }
+  header.page p.years { margin: 0; color: var(--accent); font-weight: bold; }
+  h2 { color: var(--accent); font-size: 1.15rem; margin-top: 2.2rem; }
+  a { color: var(--accent); }
+  .comparison {
+    position: relative;
+    margin: 1rem 0 .4rem;
+    --pos: 50%;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y;
+    background: #eee;
+  }
+  .comparison .layer { display: block; }
+  .comparison img { display: block; width: 100%; height: auto; }
+  .comparison .before {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+  }
+  .comparison .handle {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: var(--pos);
+    width: 3px;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.4);
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+  .comparison .handle::after {
+    content: "";
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 6px rgba(0,0,0,.45);
+  }
+  .comparison .handle::before {
+    content: "";
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+    border-left: 7px solid #333;
+    border-right: 7px solid #333;
+    z-index: 1;
+    width: 0; height: 0;
+    background: transparent;
+  }
+  .comparison .tag {
+    position: absolute;
+    top: 12px;
+    padding: .25rem .6rem;
+    background: rgba(0,0,0,.65);
+    color: #fff;
+    font-size: .8rem;
+    border-radius: 4px;
+    pointer-events: none;
+  }
+  .tag-before { left: 12px; }
+  .tag-after { right: 12px; }
+  .comparison input[type="range"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+  }
+  figcaption { color: var(--muted); font-size: .9rem; text-align: center; }
+  .signature { text-align: right; color: var(--muted); margin-top: 2rem; }
+  footer.page {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 1rem 1rem 2rem;
+    border-top: 1px solid #ccc;
+    color: var(--muted);
+    font-size: .85rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+  ol.method li { margin-bottom: .6rem; }
+</style>
+</head>
+<body>
+<main>
+  <header class="page">
+    <p class="kicker">À la redécouverte d'un tableau</p>
+    <h1>« La vue de Delft » de Vermeer</h1>
+    <p class="years">1658–1660</p>
+  </header>
+
+  <p>J'ai toujours été fasciné par cette toile, mais quelque chose m'avait toujours
+  frustré : certaines petites surfaces de la toile avaient perdu leur couleur
+  d'origine (la végétation, par la disparition de glacis jaunes fragiles).</p>
+
+  <p>Grâce aux possibilités offertes par les outils informatiques, à peu de frais et
+  presque dans l'instant, j'ai eu le bonheur de pouvoir rétablir (à peu près) la
+  couleur verte d'origine du tableau tel que Vermeer l'avait voulu.</p>
+
+  <p>Faites glisser le curseur ci-dessous pour passer de la toile telle qu'elle est
+  dans les livres, ou au musée Mauritshuis de La Haye (Pays-Bas), à la toile telle
+  que Vermeer l'avait peut-être conçue :</p>
+
+  <figure>
+    <div class="comparison" id="comparison">
+      <picture class="layer after">
+        <source srcset="images/delft-restored-1200.webp" type="image/webp">
+        <img src="images/delft-restored-1200.jpg" width="1100" height="920"
+             alt="Vue de Delft de Vermeer, version restaurée : la végétation retrouve sa couleur verte d'origine">
+      </picture>
+      <picture class="layer before">
+        <source srcset="images/delft-original-1200.webp" type="image/webp">
+        <img src="images/delft-original-1200.jpg" width="1100" height="920"
+             alt="Vue de Delft de Vermeer, telle qu'elle apparaît au musée Mauritshuis de La Haye">
+      </picture>
+      <span class="tag tag-before">Musée Mauritshuis</span>
+      <span class="tag tag-after">Glacis restitués</span>
+      <span class="handle" aria-hidden="true"></span>
+      <input type="range" min="0" max="100" value="50" step="1"
+             aria-label="Comparateur avant / après : déplacer le curseur pour révéler la version restaurée">
+    </div>
+    <figcaption>Comparaison interactive : à gauche la version muséale, à droite la version restaurée.</figcaption>
+  </figure>
+
+  <p>Pour l'esprit et les yeux, quelle délectation ! La toile se métamorphose
+  subitement en un pur joyau. Par le jeu des complémentaires enfin retrouvées, les
+  toits rouges irradient au contact des arbres reverdis et de leur reflet dans
+  l'eau ; la bande horizontale de la ville devient alors un patchwork harmonieux de
+  couleurs « impressionnistes ».</p>
+
+  <p>Pour le peintre que je suis, quelle émotion !</p>
+
+  <h2>Comment la restauration a été faite</h2>
+  <ol class="method">
+    <li><strong>Repérage</strong> des seules zones où le glacis jaune, fragile, avait
+    disparu — la végétation y apparaissait terne, tirant sur le brun.</li>
+    <li><strong>Restitution sélective</strong> d'un glacis vert sur ces zones : ajustement
+    de la teinte et de la saturation, en s'appuyant sur les complémentaires avec les
+    toits rouges voisins.</li>
+    <li><strong>Aucun ajout ni suppression de matière</strong> : la peinture de Vermeer
+    n'est pas retouchée, seules les couleurs des surfaces dégradées sont restituées.</li>
+  </ol>
+
+  <p class="signature">A. C.<br>Paris, le 13/01/2004 16h</p>
+</main>
+
+<footer class="page">
+  <span>Johannes Vermeer, « Vue de Delft », 1658–1660 — domaine public. Photographies : Mauritshuis, La Haye.</span>
+  <a href="index-2004.htm">Version originale de 2004</a>
+</footer>
+
+<script>
+(function () {
+  var c = document.getElementById('comparison');
+  var r = c.querySelector('input[type="range"]');
+  function apply() { c.style.setProperty('--pos', r.value + '%'); }
+  r.addEventListener('input', apply);
+  apply();
+})();
+</script>
+</body>
+</html>
