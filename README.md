@@ -41,4 +41,4 @@ fallback.
 
 - Painting: Johannes Vermeer, *View of Delft*, 1658–1660 — public domain.
 - Photographs: Mauritshuis, The Hague.
-- Text and restoration: A. C. (wakaziva), Paris, 13/01/2004.
+- Text and restoration: Alain Cordier, Paris, 13/01/2004.
