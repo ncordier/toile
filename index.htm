@@ -9,7 +9,7 @@
 <meta name="robots" content="index, follow">
 <meta property="og:title" content="Vermeer : La vue de Delft, restaurée par ordinateur">
 <meta property="og:description" content="Restitution numérique des glacis jaunes disparus de la Vue de Delft de Vermeer.">
-<meta property="og:image" content="images/delft-restored-1200.jpg">
+<meta property="og:image" content="https://ncordier.github.io/toile/images/delft-restored-1200.jpg">
 <style>
   :root { --accent: #c00; --ink: #111; --muted: #555; }
   * { box-sizing: border-box; }
@@ -97,6 +97,10 @@
     opacity: 0;
     cursor: ew-resize;
   }
+  .comparison:focus-within {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+  }
   figcaption { color: var(--muted); font-size: .9rem; text-align: center; }
   .signature { text-align: right; color: var(--muted); margin-top: 2rem; }
   footer.page {
@@ -130,9 +134,9 @@
   presque dans l'instant, j'ai eu le bonheur de pouvoir rétablir (à peu près) la
   couleur verte d'origine du tableau tel que Vermeer l'avait voulu.</p>
 
-  <p>Faites glisser le curseur ci-dessous pour passer de la toile telle qu'elle est
-  dans les livres, ou au musée Mauritshuis de La Haye (Pays-Bas), à la toile telle
-  que Vermeer l'avait peut-être conçue :</p>
+  <p>Faites glisser le curseur ci-dessous ou utilisez les flèches du clavier pour
+  passer de la toile telle qu'elle est dans les livres, ou au musée Mauritshuis de
+  La Haye (Pays-Bas), à la toile telle que Vermeer l'avait peut-être conçue :</p>
 
   <figure>
     <div class="comparison" id="comparison">
