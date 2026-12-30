@@ -10,6 +10,14 @@
 <meta property="og:title" content="Vermeer : La vue de Delft, restaurée par ordinateur">
 <meta property="og:description" content="Restitution numérique des glacis jaunes disparus de la Vue de Delft de Vermeer.">
 <meta property="og:image" content="https://ncordier.github.io/toile/images/delft-restored-1200.jpg">
+<meta property="og:image:width" content="1100">
+<meta property="og:image:height" content="920">
+<meta property="og:image:alt" content="La Vue de Delft de Vermeer, version à la végétation restaurée">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ncordier.github.io/toile/">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ncordier.github.io/toile/">
 <style>
   :root { --accent: #c00; --ink: #111; --muted: #555; }
   * { box-sizing: border-box; }
@@ -116,6 +124,35 @@
     gap: .5rem;
   }
   ol.method li { margin-bottom: .6rem; }
+  .details { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .detail { margin: 0; }
+  .detail-link { display: block; color: inherit; }
+  .detail-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .detail-link:hover .detail-title { text-decoration: underline; }
+  .crop {
+    display: block; position: relative; overflow: hidden;
+    background: #eee; aspect-ratio: var(--ar);
+  }
+  .crop img {
+    position: absolute; max-width: none;
+    width: calc(10000% / var(--w)); height: auto;
+    left: calc(-100% * var(--x) / var(--w));
+    top: calc(-100% * var(--y) / var(--h));
+  }
+  .detail-title { display: block; text-align: center; color: var(--muted); font-size: .9rem; margin-top: .4rem; }
+  dialog#zoom { max-width: min(1000px, 92vw); border: 1px solid #ccc; border-radius: 8px; padding: 1rem 1.2rem; }
+  dialog#zoom::backdrop { background: rgba(0,0,0,.55); }
+  .zoom-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .zoom-head h3 { margin: 0; font-size: 1.05rem; color: var(--accent); }
+  .zoom-close {
+    font-size: 1.4rem; line-height: 1; padding: .2rem .6rem;
+    background: none; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; color: inherit;
+  }
+  .zoom-pair { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin: .8rem 0; }
+  .zoom-pair figure { margin: 0; }
+  .zoom-pair figcaption { font-size: .8rem; }
+  #zoom-caption { color: var(--muted); font-size: .9rem; margin-bottom: 0; }
+  @media (max-width: 640px) { .zoom-pair { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -142,19 +179,20 @@
     <div class="comparison" id="comparison">
       <picture class="layer after">
         <source srcset="images/delft-restored-1200.webp" type="image/webp">
-        <img src="images/delft-restored-1200.jpg" width="1100" height="920"
+        <img src="images/delft-restored-1200.jpg" width="1100" height="920" decoding="async"
              alt="Vue de Delft de Vermeer, version restaurée : la végétation retrouve sa couleur verte d'origine">
       </picture>
       <picture class="layer before">
         <source srcset="images/delft-original-1200.webp" type="image/webp">
-        <img src="images/delft-original-1200.jpg" width="1100" height="920"
+        <img src="images/delft-original-1200.jpg" width="1100" height="920" decoding="async"
              alt="Vue de Delft de Vermeer, telle qu'elle apparaît au musée Mauritshuis de La Haye">
       </picture>
       <span class="tag tag-before">Musée Mauritshuis</span>
       <span class="tag tag-after">Glacis restitués</span>
       <span class="handle" aria-hidden="true"></span>
       <input type="range" min="0" max="100" value="50" step="1"
-             aria-label="Comparateur avant / après : déplacer le curseur pour révéler la version restaurée">
+             aria-label="Comparateur avant / après : déplacer le curseur pour révéler la version restaurée"
+             aria-valuetext="50 % de la version restaurée visible">
     </div>
     <figcaption>Comparaison interactive : à gauche la version muséale, à droite la version restaurée.</figcaption>
   </figure>
@@ -178,21 +216,117 @@
     n'est pas retouchée, seules les couleurs des surfaces dégradées sont restituées.</li>
   </ol>
 
+  <h2>Détails en gros plan</h2>
+  <p>Trois détails de la version restaurée ; cliquez sur l'un d'eux pour le comparer,
+  en grand, avec la version du musée :</p>
+  <div class="details">
+    <figure class="detail">
+      <a class="detail-link" href="images/delft-restored-1200.jpg"
+         data-x="52" data-y="63" data-w="18" data-h="13" data-ar="1.6555"
+         data-title="La végétation restituée"
+         data-caption="Au bord de l'eau, les arbres et buissons avaient perdu leur glacis jaune et tiraient sur le brun. Le vert y est restitué, sans retoucher la peinture de Vermeer.">
+        <span class="crop" style="--x:52; --y:63; --w:18; --h:13; --ar:1.6555;">
+          <img src="images/delft-restored-1200.jpg" width="1100" height="920" loading="lazy" decoding="async"
+               alt="Détail de la version restaurée : la végétation verte au bord de l'eau">
+        </span>
+        <span class="detail-title">La végétation restituée</span>
+      </a>
+    </figure>
+    <figure class="detail">
+      <a class="detail-link" href="images/delft-restored-1200.jpg"
+         data-x="31" data-y="68" data-w="30" data-h="22" data-ar="1.6304"
+         data-title="Les reflets dans l'eau"
+         data-caption="Dans l'eau du premier plan, le reflet de la ville reverdie répond aux toits rouges : les complémentaires enfin retrouvées animent toute la bande horizontale.">
+        <span class="crop" style="--x:31; --y:68; --w:30; --h:22; --ar:1.6304;">
+          <img src="images/delft-restored-1200.jpg" width="1100" height="920" loading="lazy" decoding="async"
+               alt="Détail de la version restaurée : les reflets de la ville dans l'eau">
+        </span>
+        <span class="detail-title">Les reflets dans l'eau</span>
+      </a>
+    </figure>
+    <figure class="detail">
+      <a class="detail-link" href="images/delft-restored-1200.jpg"
+         data-x="13" data-y="55" data-w="26" data-h="19" data-ar="1.6361"
+         data-title="Les toits rouges de Delft"
+         data-caption="Les toits rouges irradient au contact des arbres reverdis et de leur reflet dans l'eau : c'est ce jeu de complémentaires qui donne à la ville son harmonie de patchwork.">
+        <span class="crop" style="--x:13; --y:55; --w:26; --h:19; --ar:1.6361;">
+          <img src="images/delft-restored-1200.jpg" width="1100" height="920" loading="lazy" decoding="async"
+               alt="Détail de la version restaurée : les toits rouges de Delft">
+        </span>
+        <span class="detail-title">Les toits rouges de Delft</span>
+      </a>
+    </figure>
+  </div>
+
   <p class="signature">Alain Cordier<br>Paris, le 13/01/2004 16h</p>
 </main>
 
 <footer class="page">
   <span>Johannes Vermeer, « Vue de Delft », 1658–1660 — domaine public. Photographies : Mauritshuis, La Haye.</span>
+  <span>Texte et restauration numérique : © Alain Cordier — tous droits réservés.</span>
   <a href="index-2004.htm">Version originale de 2004</a>
 </footer>
+
+<dialog id="zoom" aria-labelledby="zoom-title">
+  <div class="zoom-head">
+    <h3 id="zoom-title"></h3>
+    <button type="button" class="zoom-close" aria-label="Fermer la fenêtre de détail">×</button>
+  </div>
+  <div class="zoom-pair">
+    <figure>
+      <span class="crop" id="zoom-crop-before" style="--x:50; --y:50; --w:100; --h:100; --ar:1.1957;">
+        <img src="images/delft-original-1200.jpg" width="1100" height="920" decoding="async" alt="">
+      </span>
+      <figcaption>Musée Mauritshuis</figcaption>
+    </figure>
+    <figure>
+      <span class="crop" id="zoom-crop-after" style="--x:50; --y:50; --w:100; --h:100; --ar:1.1957;">
+        <img src="images/delft-restored-1200.jpg" width="1100" height="920" decoding="async" alt="">
+      </span>
+      <figcaption>Glacis restitués</figcaption>
+    </figure>
+  </div>
+  <p id="zoom-caption"></p>
+</dialog>
 
 <script>
 (function () {
   var c = document.getElementById('comparison');
   var r = c.querySelector('input[type="range"]');
-  function apply() { c.style.setProperty('--pos', r.value + '%'); }
+  function apply() {
+    c.style.setProperty('--pos', r.value + '%');
+    r.setAttribute('aria-valuetext', (100 - r.value) + ' % de la version restaurée visible');
+  }
   r.addEventListener('input', apply);
   apply();
+})();
+(function () {
+  var dlg = document.getElementById('zoom');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  var title = document.getElementById('zoom-title');
+  var caption = document.getElementById('zoom-caption');
+  var crops = [
+    { el: document.getElementById('zoom-crop-before'), label: 'du musée Mauritshuis' },
+    { el: document.getElementById('zoom-crop-after'), label: 'restaurée' }
+  ];
+  var links = document.querySelectorAll('.detail-link');
+  Array.prototype.forEach.call(links, function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      var d = link.dataset;
+      crops.forEach(function (crop) {
+        ['x', 'y', 'w', 'h', 'ar'].forEach(function (k) {
+          crop.el.style.setProperty('--' + k, d[k]);
+        });
+        crop.el.querySelector('img').alt = 'Détail : ' + d.title + ' — version ' + crop.label;
+      });
+      title.textContent = d.title;
+      caption.textContent = d.caption;
+      dlg.showModal();
+    });
+  });
+  dlg.querySelector('.zoom-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
 })();
 </script>
 </body>

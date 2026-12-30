@@ -9,7 +9,7 @@ painting as Vermeer may have intended it.
 
 | Path | Description |
 |---|---|
-| `index.htm` | Modern page: HTML5, responsive, interactive before/after slider |
+| `index.htm` | Modern page: HTML5, responsive, interactive before/after slider, detail zoom dialog |
 | `index-2004.htm` | Original 2004 page, preserved (re-encoded to UTF-8; the Latin-1 original is kept in git history) |
 | `images/Vermeer_Delft_*` | Original scans, untouched (small/large, before/after) |
 | `images/delft-*-1200.jpg` / `.webp` | Optimized derivatives used by the modern page (progressive JPEG + WebP) |
@@ -25,7 +25,9 @@ py -m http.server 8137
 
 The slider is vanilla HTML/CSS/JS (a range input driving a `clip-path`), and the
 images use `<picture>` so WebP is served where supported with a progressive-JPEG
-fallback.
+fallback. The "Détails en gros plan" section shows three cropped details (pure CSS
+crops of the same images) and opens an accessible `<dialog>` comparing museum and
+restored versions; without JavaScript, each detail links to the full image.
 
 ## History
 
@@ -41,4 +43,4 @@ fallback.
 
 - Painting: Johannes Vermeer, *View of Delft*, 1658–1660 — public domain.
 - Photographs: Mauritshuis, The Hague.
-- Text and restoration: Alain Cordier, Paris, 13/01/2004.
+- Text and restoration: Alain Cordier, Paris, 13/01/2004 — all rights reserved.
